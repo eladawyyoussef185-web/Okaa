@@ -60,6 +60,125 @@
             100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
         }
 
+        /* شاشة الباسوورد */
+        #lock-screen {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 430px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 38px 28px;
+            text-align: center;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), 0 0 35px rgba(251, 191, 36, 0.12);
+            animation: cardReveal 0.7s ease;
+        }
+
+        .lock-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #14061d;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.45);
+        }
+
+        .lock-card h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        .lock-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            background: rgba(14, 4, 20, 0.88);
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            transition: 0.3s;
+            margin-bottom: 16px;
+        }
+
+        .pass-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: #14061d;
+            font-size: 1.08rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(251, 191, 36, 0.38);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(251, 191, 36, 0.58);
+        }
+
+        .error-msg {
+            margin-top: 12px;
+            color: #fda4af;
+            font-weight: 800;
+            font-size: 0.92rem;
+            min-height: 24px;
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* المحتوى الرئيسي مخفي حتى كتابة الباسوورد */
+        #main-site {
+            display: none;
+        }
+
         /* شريط تنقل علوي أنيق */
         nav {
             position: sticky;
@@ -353,88 +472,105 @@
 
     <div class="particles-bg" id="particles-bg"></div>
 
-    <nav>
-        <div class="brand-mark"><i class="fas fa-crown"></i> مساحة خاصة جداً ✨</div>
-        <div class="nav-btns">
-            <a href="#letter-sec">الرسالة</a>
-            <a href="#gallery-sec">الصور (8)</a>
+    <!-- شاشة القفل بالباسوورد -->
+    <section id="lock-screen">
+        <div class="lock-card" id="lock-card">
+            <div class="lock-icon"><i class="fas fa-lock"></i></div>
+            <h1>مساحة خاصة جداً ✨</h1>
+            <p>اكتبي الباسوورد عشان تفتحي الرسالة والصور:</p>
+            <input type="text" id="pass-input" class="pass-input" placeholder="•••••••" inputmode="numeric" autocomplete="off">
+            <button class="unlock-btn" onclick="checkPass()">
+                <i class="fas fa-unlock-alt"></i> دخول
+            </button>
+            <div class="error-msg" id="error-msg"></div>
         </div>
-    </nav>
+    </section>
 
-    <div class="container">
-
-        <!-- الرسالة الطويلة الفخمة -->
-        <section class="letter-card" id="letter-sec">
-            <div class="letter-header">
-                <div class="crown-badge"><i class="fas fa-sparkles"></i> من القلب وإلى القلب</div>
-                <h1>إلى أغلى وأجمل إنسانة في حياتي 💖</h1>
+    <!-- محتوى الموقع بعد فتح الباسوورد -->
+    <div id="main-site">
+        <nav>
+            <div class="brand-mark"><i class="fas fa-crown"></i> مساحة خاصة جداً ✨</div>
+            <div class="nav-btns">
+                <a href="#letter-sec">الرسالة</a>
+                <a href="#gallery-sec">الصور (8)</a>
             </div>
+        </nav>
 
-            <div class="long-letter">
-                <p>
-                    في حاجات بتدخل حياتنا بهدوء ومن غير مقدمات، بس بتغير تفاصيلها بالكامل وبتخلي لكل يوم طعم ومعنى مختلف. وجودك في حياتي كان من أجمل الحاجات اللي حصلتلي؛ حضورك لوحده بيطمن، وضحكتك بتفرق في مزاجي مهما كان اليوم تقيل أو مليان ضغط.
-                </p>
-                <p>
-                    بحب فيكي طيبة قلبك، وروحك الحلوة اللي بتبان في أبسط تصرفاتك، وطريقتك اللي بتخلي أي لحظة عادية تتحول لذكرى حلوة بتفضل محفورة في البال. مش مجرد إنك شخص غالي، إنتي أمان وراحة وبهجة حقيقية في أي وقت.
-                </p>
-                <p>
-                    بتمنالك من كل قلبي أيام جاية كلها خير وضحك وسعادة وراحة بال، وربنا يبعد عنك أي هم أو تعب، ويحققلك كل حاجة حلوة نفسك فيها. مهما عدى الوقت ومهما حصل، هتفضلي دايماً في مكانة خاصة جداً ومفيش حاجة تغيرها.
-                </p>
-            </div>
+        <div class="container">
 
-            <div class="letter-sign">
-                <span>دايماً في القلب ✨💖</span>
-                <a href="#gallery-sec" class="scroll-gallery-btn">
-                    <span>انزل شوف الصور</span>
-                    <i class="fas fa-arrow-down"></i>
-                </a>
-            </div>
-        </section>
+            <!-- الرسالة الطويلة الفخمة -->
+            <section class="letter-card" id="letter-sec">
+                <div class="letter-header">
+                    <div class="crown-badge"><i class="fas fa-sparkles"></i> من القلب وإلى القلب</div>
+                    <h1>إلى أغلى وأجمل إنسانة في حياتي 💖</h1>
+                </div>
 
-        <!-- معرض الـ 8 صور -->
-        <section class="gallery-card" id="gallery-sec">
-            <div class="gallery-title">
-                <i class="fas fa-images"></i>
-                <span>صور بتحكي أحلى لحظات 📸✨</span>
-            </div>
-            <p class="gallery-sub">اضغط على أي صورة عشان تشوفها بحجم كامل</p>
+                <div class="long-letter">
+                    <p>
+                        في حاجات بتدخل حياتنا بهدوء ومن غير مقدمات، بس بتغير تفاصيلها بالكامل وبتخلي لكل يوم طعم ومعنى مختلف. وجودك في حياتي كان من أجمل الحاجات اللي حصلتلي؛ حضورك لوحده بيطمن، وضحكتك بتفرق في مزاجي مهما كان اليوم تقيل أو مليان ضغط.
+                    </p>
+                    <p>
+                        بحب فيكي طيبة قلبك، وروحك الحلوة اللي بتبان في أبسط تصرفاتك، وطريقتك اللي بتخلي أي لحظة عادية تتحول لذكرى حلوة بتفضل محفورة في البال. مش مجرد إنك شخص غالي، إنتي أمان وراحة وبهجة حقيقية في أي وقت.
+                    </p>
+                    <p>
+                        بتمنالك من كل قلبي أيام جاية كلها خير وضحك وسعادة وراحة بال، وربنا يبعد عنك أي هم أو تعب، ويحققلك كل حاجة حلوة نفسك فيها. مهما عدى الوقت ومهما حصل، هتفضلي دايماً في مكانة خاصة جداً ومفيش حاجة تغيرها.
+                    </p>
+                </div>
 
-            <div class="photos-grid">
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic1.jpg" alt="صورة 1">
-                    <div class="photo-tag">صورة 1 ✨</div>
+                <div class="letter-sign">
+                    <span>دايماً في القلب ✨💖</span>
+                    <a href="#gallery-sec" class="scroll-gallery-btn">
+                        <span>انزل شوف الصور</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
                 </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic2.jpg" alt="صورة 2">
-                    <div class="photo-tag">صورة 2 💖</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic3.jpg" alt="صورة 3">
-                    <div class="photo-tag">صورة 3 🌸</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic4.jpg" alt="صورة 4">
-                    <div class="photo-tag">صورة 4 💫</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic5.jpg" alt="صورة 5">
-                    <div class="photo-tag">صورة 5 🤍</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic6.jpg" alt="صورة 6">
-                    <div class="photo-tag">صورة 6 ✨</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic7.jpg" alt="صورة 7">
-                    <div class="photo-tag">صورة 7 💖</div>
-                </div>
-                <div class="photo-frame" onclick="openPhoto(this)">
-                    <img src="pic8.jpg" alt="صورة 8">
-                    <div class="photo-tag">صورة 8 🌟</div>
-                </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- معرض الـ 8 صور -->
+            <section class="gallery-card" id="gallery-sec">
+                <div class="gallery-title">
+                    <i class="fas fa-images"></i>
+                    <span>صور بتحكي أحلى لحظات 📸✨</span>
+                </div>
+                <p class="gallery-sub">اضغط على أي صورة عشان تشوفها بحجم كامل</p>
+
+                <div class="photos-grid">
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic1.jpg" alt="صورة 1">
+                        <div class="photo-tag">صورة 1 ✨</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic2.jpg" alt="صورة 2">
+                        <div class="photo-tag">صورة 2 💖</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic3.jpg" alt="صورة 3">
+                        <div class="photo-tag">صورة 3 🌸</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic4.jpg" alt="صورة 4">
+                        <div class="photo-tag">صورة 4 💫</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic5.jpg" alt="صورة 5">
+                        <div class="photo-tag">صورة 5 🤍</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic6.jpg" alt="صورة 6">
+                        <div class="photo-tag">صورة 6 ✨</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic7.jpg" alt="صورة 7">
+                        <div class="photo-tag">صورة 7 💖</div>
+                    </div>
+                    <div class="photo-frame" onclick="openPhoto(this)">
+                        <img src="pic8.jpg" alt="صورة 8">
+                        <div class="photo-tag">صورة 8 🌟</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </div>
 
     <!-- نافذة تكبير الصورة -->
@@ -444,6 +580,32 @@
     </div>
 
     <script>
+        const SECRET_PASS = "2442010";
+
+        function checkPass() {
+            const inputEl = document.getElementById("pass-input");
+            const errorEl = document.getElementById("error-msg");
+            const cardEl = document.getElementById("lock-card");
+
+            if (inputEl.value.trim() === SECRET_PASS) {
+                errorEl.textContent = "";
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-site").style.display = "block";
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                errorEl.textContent = "الباسوورد مش مظبوط، جربي تاني 😉";
+                cardEl.classList.remove("shake");
+                void cardEl.offsetWidth;
+                cardEl.classList.add("shake");
+            }
+        }
+
+        document.getElementById("pass-input").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                checkPass();
+            }
+        });
+
         function openPhoto(cardEl) {
             const imgSrc = cardEl.querySelector("img").getAttribute("src");
             document.getElementById("lightbox-img").src = imgSrc;
